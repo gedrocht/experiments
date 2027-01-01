@@ -47,7 +47,17 @@ fortran/
 ada/
 assembly/
 lib/log.sh      logging, shared by both scripts
+test.sh         runs the tests in tests/
 docs/           the guides
 build/          compiled programs  (made by run.sh, not in Git)
 logs/           what happened      (made by both scripts, not in Git)
 ```
+
+## Run the tests
+
+```bash
+./test.sh                 # all tests
+./test.sh cobol install   # only some: ada, assembly, cobol, fortran, install or run
+```
+
+This installs nothing. Tests for a language whose compiler is missing are skipped. The tests are in [tests](tests), one file for each group.

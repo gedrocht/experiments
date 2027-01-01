@@ -62,7 +62,7 @@ The name needs an ending that `run.sh` knows. See [the list](running-programs.md
 The file lost its mark as a program, which happens when files are copied through Windows or downloaded as a ZIP:
 
 ```bash
-chmod +x run.sh install.sh */install.sh
+chmod +x run.sh install.sh test.sh */install.sh
 ```
 
 ### `'bash\r': No such file or directory`
@@ -70,7 +70,7 @@ chmod +x run.sh install.sh */install.sh
 The script has Windows line endings. Get the files with `git clone` on the Linux computer itself, which avoids this, or repair them:
 
 ```bash
-sed -i 's/\r$//' run.sh install.sh */install.sh lib/log.sh
+sed -i 's/\r$//' run.sh install.sh test.sh */install.sh lib/log.sh tests/*.sh
 ```
 
 ### `cannot write to` or `nothing will be logged`

@@ -67,8 +67,10 @@ Without a `main` file, a folder is only a collection of separate programs, like 
 A file whose name starts with `test_` is left out of the program. If you run it, it is built with the folder's other files in place of `main`, so it can call the same code:
 
 ```bash
-./run.sh fortran/temperatures/test_conversions.f90    # once you have written it
+./run.sh fortran/temperatures/test_conversions.f90
 ```
+
+To run all the tests that come with the kits, use `./test.sh`. See [Tests](how-it-works.md#tests).
 
 ## Exit codes
 

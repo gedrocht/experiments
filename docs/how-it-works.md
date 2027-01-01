@@ -84,4 +84,14 @@ Suppose you want to add Pascal, with the package `fp-compiler` and the command `
 
 ## Tests
 
-Name test programs `test_` something. See [Tests](running-programs.md#tests).
+`./test.sh` checks the example programs and both scripts. Name one or more groups to run only those:
+
+```bash
+./test.sh cobol install
+```
+
+Each group is a file in [tests](../tests), and each test in it is a function named `test_` something. A test works in its own copy of the kits, so it can't change your files. Nothing is installed: the install tests use a stand-in for `apt`, and tests for a missing compiler are skipped.
+
+For a new language, add `tests/pascal.sh`, and add the folder to the `cp` line in `test.sh`.
+
+To test the parts of your own program, see [Running programs](running-programs.md#tests).
