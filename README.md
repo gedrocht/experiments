@@ -64,8 +64,17 @@ Give the program its own folder, name the file it starts from `main`, such as `m
 `run.sh` compiles every file of that language in the folder, except those named `test_` something. Running such a test file builds it with the rest of the folder in place of `main`:
 
 ```bash
-./run.sh fortran/temperatures/test_conversions.f90    # once you have written it
+./run.sh fortran/temperatures/test_conversions.f90
 ```
+
+## Run the tests
+
+```bash
+./test.sh                 # all tests
+./test.sh cobol install   # only some: ada, assembly, cobol, fortran, install or run
+```
+
+This installs nothing. Tests for a language whose compiler is missing are skipped. The tests are in [tests](tests), one file for each group.
 
 ## The payroll data
 
