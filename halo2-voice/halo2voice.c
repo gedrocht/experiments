@@ -158,21 +158,25 @@ static void take(short *out, ma_uint32 count)
 }
 
 // Two devices never run at exactly the same speed. If sound piles up, the delay would grow, so 10 ms are left out now and then,
-// in a pause if there is one. If the output runs dry, it waits until a little has gathered again.
+// in a pause if there is one. If the output runs dry, it waits until a little has gathered again, and keeps 10 ms more in
+// reserve from then on, because some devices ask for their sound less evenly than others.
 static void on_output(ma_device *device, void *data, const void *unused, ma_uint32 count)
 {
     static int running;
     static ma_uint32 least = MAX_WAITING, watched;
     const ma_uint32 step = VOICE_RATE / 100;
+    static ma_uint32 reserve = VOICE_RATE / 100;
     ma_uint32 ready = ma_pcm_rb_available_read(&waiting);
     (void)device, (void)unused;       // miniaudio has already filled `data` with silence
 
-    if (!running && ready < count + step)
+    if (!running && ready < count + reserve)
         return;
     if (ready < count)
     {
         running = 0;
         gaps++;
+        if (reserve < 6 * step)
+            reserve += step;
         return;
     }
     running = 1;
@@ -185,7 +189,7 @@ static void on_output(ma_device *device, void *data, const void *unused, ma_uint
     if (watched >= VOICE_RATE)
     {
         now_waiting = (int)least;
-        if (least >= 2 * step && (!now_talking || least >= 8 * step))
+        if (least >= reserve + step && (!now_talking || least >= reserve + 6 * step))
         {
             short unheard[VOICE_RATE / 100];
             take(unheard, step);

@@ -21,7 +21,7 @@ Start `halo2voice.exe`. The first time it lists your microphones and outputs; ty
 ```
 
 - **The bar** is your loudness. If it stays `silent` while you talk, use `--gain 2` or more. If it says `TOO LOUD`, use `--gain 0.5`.
-- **gaps** counts moments when the output ran dry. One at the start is normal; a number that keeps growing means crackling.
+- **gaps** counts moments when the output ran dry. A few in the first seconds are normal, because the program is finding out how evenly your device takes its sound. A number that keeps growing means crackling.
 - **skipped** counts 10 ms pieces left out so that the delay does not grow. A few are normal.
 
 | Option | What it does |
