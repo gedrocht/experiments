@@ -10,6 +10,8 @@ buffer: resb    21                      ; up to 20 digits and a line end
 buffer_end:
 
         section .text
+; The kernel overwrites rax, rcx and r11, so the loop keeps its values in other
+; registers.
 _start:
         xor     r12d, r12d              ; this number
         mov     r13d, 1                 ; next number

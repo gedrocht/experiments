@@ -20,6 +20,7 @@ procedure Altitude is
    is
    begin
       Height := Height + By;
+      --  Feet'Image is the number as text, with a space in front.
       Put_Line ("Climbed to" & Feet'Image (Height) & " ft ="
                 & Metres'Image (To_Metres (Height)) & " m");
    end Climb;
