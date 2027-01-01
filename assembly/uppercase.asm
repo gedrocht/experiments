@@ -1,5 +1,5 @@
 ; Copy standard input to standard output in capital letters.
-;     echo "hello there" | ./run.sh assembly/shout.asm
+;     echo "hello there" | ./run.sh assembly/uppercase.asm
 ; Without a pipe, type some lines and press Ctrl+D to end.
 
         global  _start

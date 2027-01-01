@@ -24,6 +24,13 @@ usage() {
 # which the compilers need for linking, is listed here by name.
 APT_OPTIONS=(--no-remove --no-install-recommends)
 
+# Show how to run the example of the language that was just set up.
+suggest_program() {
+    local folder=""
+    [[ $PWD == "$ROOT" ]] || folder="cd '$ROOT' && "
+    echo "    Try: $folder./run.sh ${example#"$ROOT/"}"
+}
+
 install_language() {
     local language=$1 packages example
     case $language in
@@ -37,6 +44,7 @@ install_language() {
     # If the example already runs, there is nothing to install.
     if "$ROOT/run.sh" "$example" >/dev/null 2>&1; then
         say "$language: already installed"
+        suggest_program
         return
     fi
 
@@ -53,6 +61,7 @@ install_language() {
 
     if "$ROOT/run.sh" "$example" >/dev/null; then
         say "$language: ready"
+        suggest_program
     else
         fail "$language: the packages are installed, but $example did not run"
         return 1

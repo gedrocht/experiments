@@ -1,6 +1,10 @@
-      *> Payroll report from a file of fixed-width records, the classic
-      *> COBOL job. Run it with the sample data:
+      *> Payroll report with overtime, from a file of employees.
       *>     ./run.sh cobol/payroll.cob cobol/employees.txt
+      *> Files with fixed columns like this one are the classic COBOL
+      *> job. Each line holds one employee, with no separators:
+      *>     columns  1-20  name, filled up with spaces
+      *>     columns 21-23  hours, so 040 means 40 hours
+      *>     columns 24-28  hourly rate in cents, so 04500 means 45.00
        IDENTIFICATION DIVISION.
        PROGRAM-ID. PAYROLL.
 
@@ -14,7 +18,6 @@
        DATA DIVISION.
        FILE SECTION.
        FD  EMPLOYEE-FILE.
-      *> Columns 1-20 name, 21-23 hours, 24-28 hourly rate in cents.
        01  EMPLOYEE-RECORD.
            05  EMPLOYEE-NAME   PIC X(20).
            05  HOURS-WORKED    PIC 9(3).
@@ -25,6 +28,7 @@
        01  EMPLOYEE-STATUS     PIC XX.
        01  END-OF-FILE-FLAG    PIC X VALUE "N".
            88  END-OF-FILE     VALUE "Y".
+       01  EMPLOYEE-COUNT      PIC 9(7) VALUE ZERO.
        01  OVERTIME-HOURS      PIC 9(3).
        01  PAY                 PIC 9(7)V99.
        01  TOTAL-PAY           PIC 9(8)V99 VALUE ZERO.
@@ -47,8 +51,8 @@
 
            OPEN INPUT EMPLOYEE-FILE
            IF EMPLOYEE-STATUS NOT = "00"
-               DISPLAY "Cannot open the file. File status: "
-                   EMPLOYEE-STATUS
+               DISPLAY "Cannot open " FUNCTION TRIM(EMPLOYEE-PATH)
+                   " (file status " EMPLOYEE-STATUS ")"
                MOVE 1 TO RETURN-CODE
                STOP RUN
            END-IF
@@ -61,6 +65,13 @@
                END-READ
            END-PERFORM
            CLOSE EMPLOYEE-FILE
+
+           IF EMPLOYEE-COUNT = ZERO
+               DISPLAY "No employees to pay in "
+                   FUNCTION TRIM(EMPLOYEE-PATH)
+               MOVE 1 TO RETURN-CODE
+               STOP RUN
+           END-IF
 
            MOVE "Total" TO OUT-NAME
            MOVE TOTAL-PAY TO OUT-PAY
@@ -81,6 +92,7 @@
 
       *> Hours above 40 are paid at one and a half times the rate.
        PAY-ONE-EMPLOYEE.
+           ADD 1 TO EMPLOYEE-COUNT
            MOVE ZERO TO OVERTIME-HOURS
            IF HOURS-WORKED > 40
                SUBTRACT 40 FROM HOURS-WORKED GIVING OVERTIME-HOURS

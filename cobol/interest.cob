@@ -1,4 +1,4 @@
-      *> Yearly balance of a savings account.
+      *> Yearly interest and balance of a savings account.
       *> Shows exact decimal numbers, one reason banks still use COBOL:
       *> money is stored as decimal digits, so an amount such as 0.10
       *> is exact, and rounding happens only where the program asks.

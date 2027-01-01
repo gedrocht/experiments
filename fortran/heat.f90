@@ -24,11 +24,11 @@ contains
     subroutine draw(step_number)
         integer, intent(in) :: step_number
         character(len=points) :: line
-        integer :: i, shade
+        integer :: position, shade
 
-        do i = 1, points
-            shade = 1 + nint(rod(i) * (len(shades) - 1))
-            line(i:i) = shades(shade:shade)
+        do position = 1, points
+            shade = 1 + nint(rod(position) * (len(shades) - 1))
+            line(position:position) = shades(shade:shade)
         end do
         print '(i5, 3a)', step_number, ' |', line, '|'
     end subroutine draw
