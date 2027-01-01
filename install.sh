@@ -11,7 +11,7 @@
 
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 LOG_NAME=install
 # shellcheck source=lib/log.sh
 source "$ROOT/lib/log.sh"
@@ -77,7 +77,7 @@ apt_install() {
         -e 's/^Inst ([^ ]+) \(([^ ]+).*/    install \1 \2/p'
 
     if [[ $ASSUME_YES == no ]]; then
-        if ! read -rp "Go ahead? [y/N] " answer || [[ ! $answer =~ ^[Yy] ]]; then
+        if ! read -rp "Go ahead? [y/N] " answer || [[ ! $answer =~ ^[Yy]([Ee][Ss])?$ ]]; then
             echo
             fail "$language: not installed, because the changes were not confirmed"
             return 1
@@ -115,6 +115,10 @@ fi
 SUDO=()
 if ((EUID != 0)); then
     SUDO=(sudo)
+else
+    # After "sudo ./install.sh", root would own these folders, and run.sh could
+    # not write to them. Give them to whoever owns this folder.
+    trap 'chown -hR --reference="$ROOT" "$ROOT/logs" "$ROOT/build" 2>/dev/null' EXIT
 fi
 
 failed=()

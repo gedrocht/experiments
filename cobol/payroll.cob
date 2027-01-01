@@ -26,7 +26,7 @@
        01  END-OF-FILE-FLAG    PIC X VALUE "N".
            88  END-OF-FILE     VALUE "Y".
        01  OVERTIME-HOURS      PIC 9(3).
-       01  PAY                 PIC 9(6)V99.
+       01  PAY                 PIC 9(7)V99.
        01  TOTAL-PAY           PIC 9(8)V99 VALUE ZERO.
 
        01  REPORT-LINE.
@@ -57,7 +57,7 @@
            PERFORM UNTIL END-OF-FILE
                READ EMPLOYEE-FILE
                    AT END SET END-OF-FILE TO TRUE
-                   NOT AT END PERFORM PAY-ONE-EMPLOYEE
+                   NOT AT END PERFORM CHECK-ONE-EMPLOYEE
                END-READ
            END-PERFORM
            CLOSE EMPLOYEE-FILE
@@ -66,6 +66,18 @@
            MOVE TOTAL-PAY TO OUT-PAY
            DISPLAY OUT-NAME "     " OUT-PAY
            STOP RUN.
+
+      *> Blank lines are ignored. A line with bad numbers is reported
+      *> and left out, and the program then ends with exit code 1.
+       CHECK-ONE-EMPLOYEE.
+           IF EMPLOYEE-RECORD NOT = SPACES
+               IF HOURS-WORKED IS NUMERIC AND HOURLY-RATE IS NUMERIC
+                   PERFORM PAY-ONE-EMPLOYEE
+               ELSE
+                   DISPLAY "Left out, bad hours or rate: " EMPLOYEE-NAME
+                   MOVE 1 TO RETURN-CODE
+               END-IF
+           END-IF.
 
       *> Hours above 40 are paid at one and a half times the rate.
        PAY-ONE-EMPLOYEE.
@@ -76,6 +88,11 @@
            COMPUTE PAY ROUNDED =
                (HOURS-WORKED + OVERTIME-HOURS * 0.5) * HOURLY-RATE
            ADD PAY TO TOTAL-PAY
+               ON SIZE ERROR
+                   DISPLAY "The total is too large for this report"
+                   MOVE 1 TO RETURN-CODE
+                   STOP RUN
+           END-ADD
            MOVE EMPLOYEE-NAME TO OUT-NAME
            MOVE HOURS-WORKED TO OUT-HOURS
            MOVE PAY TO OUT-PAY

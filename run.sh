@@ -10,7 +10,7 @@
 
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 LOG_NAME=run
 # shellcheck source=lib/log.sh
 source "$ROOT/lib/log.sh"
@@ -41,7 +41,9 @@ compile() {
             gfortran -g -Wall -Wextra -fcheck=all -J "$build" -o "$program" "$source" ;;
         ada)
             need gnatmake ada
-            gnatmake -q -f -g -gnat2012 -gnatwa -gnata -D "$build" -o "$program" "$source" ;;
+            # gnatmake leaves its binder files in the current folder.
+            cd "$build" &&
+                gnatmake -q -f -g -gnat2012 -gnatwa -gnata -D "$build" -o "$program" "$source" ;;
         assembly)
             need nasm assembly
             nasm -f elf64 -g -F dwarf -I "$source_dir/" -o "$program.o" "$source" &&
@@ -75,7 +77,7 @@ if [[ ! -f $source ]]; then
     exit 2
 fi
 
-source="$(realpath "$source")"
+source="$(realpath -- "$source")"
 source_dir="$(dirname "$source")"
 name="$(basename "${source%.*}")"
 build="$ROOT/build/$language/$name"
@@ -104,8 +106,10 @@ started=$SECONDS
 "$program" "$@"
 status=$?
 log INFO "$name ended with exit code $status after $((SECONDS - started)) s"
-if ((status > 128)); then
-    fail "$name was stopped by signal $(kill -l "$status" 2>/dev/null || echo "$((status - 128))")"
+# 128 + a signal's number means that signal, but a program can also return such
+# a number itself. Numbers that fit no signal are reported as exit codes.
+if ((status > 128)) && signal="$(kill -l "$status" 2>/dev/null)"; then
+    fail "$name was stopped by signal $signal"
 elif ((status != 0)); then
     echo "$name ended with exit code $status" >&2
 fi

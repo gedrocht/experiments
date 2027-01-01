@@ -28,6 +28,11 @@
                COMPUTE YEARLY-INTEREST ROUNDED =
                    BALANCE * RATE-PERCENT / 100
                ADD YEARLY-INTEREST TO BALANCE
+                   ON SIZE ERROR
+                       DISPLAY "The balance is too large to store"
+                       MOVE 1 TO RETURN-CODE
+                       STOP RUN
+               END-ADD
                MOVE YEAR-NUMBER TO OUT-YEAR
                MOVE YEARLY-INTEREST TO OUT-INTEREST
                MOVE BALANCE TO OUT-BALANCE
