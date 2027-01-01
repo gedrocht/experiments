@@ -11,6 +11,8 @@ Starter kits for older, specialized languages that still run the world. Each fol
 | **Ada** | Aircraft, trains, defense | `./run.sh ada/altitude.adb` | [Ada guide](docs/ada.md) |
 | **x86-64 assembly** | Video codecs, kernels, boot code | `./run.sh assembly/hello.asm` | [Assembly guide](docs/assembly.md) |
 
+There is also one thing for Windows: [halo2-voice](halo2-voice/README.md) makes a microphone sound like voice chat on the original Xbox, live.
+
 ## Quick start
 
 You need Ubuntu on a 64-bit Intel or AMD processor. In this folder:
