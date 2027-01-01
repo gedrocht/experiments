@@ -1,0 +1,82 @@
+      *> Payroll report from a file of fixed-width records, the classic
+      *> COBOL job. Run it with the sample data:
+      *>     ./run.sh cobol/payroll.cob cobol/employees.txt
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLL.
+
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT EMPLOYEE-FILE ASSIGN TO EMPLOYEE-PATH
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS EMPLOYEE-STATUS.
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD  EMPLOYEE-FILE.
+      *> Columns 1-20 name, 21-23 hours, 24-28 hourly rate in cents.
+       01  EMPLOYEE-RECORD.
+           05  EMPLOYEE-NAME   PIC X(20).
+           05  HOURS-WORKED    PIC 9(3).
+           05  HOURLY-RATE     PIC 9(3)V99.
+
+       WORKING-STORAGE SECTION.
+       01  EMPLOYEE-PATH       PIC X(200).
+       01  EMPLOYEE-STATUS     PIC XX.
+       01  END-OF-FILE-FLAG    PIC X VALUE "N".
+           88  END-OF-FILE     VALUE "Y".
+       01  OVERTIME-HOURS      PIC 9(3).
+       01  PAY                 PIC 9(6)V99.
+       01  TOTAL-PAY           PIC 9(8)V99 VALUE ZERO.
+
+       01  REPORT-LINE.
+           05  OUT-NAME        PIC X(20).
+           05  OUT-HOURS       PIC ZZ9.
+           05  FILLER          PIC X(2) VALUE SPACES.
+           05  OUT-PAY         PIC ZZ,ZZZ,ZZ9.99.
+
+       PROCEDURE DIVISION.
+       MAIN-PARAGRAPH.
+           ACCEPT EMPLOYEE-PATH FROM COMMAND-LINE
+           IF EMPLOYEE-PATH = SPACES
+               DISPLAY "Give the name of an employee file, such as "
+                   "cobol/employees.txt"
+               MOVE 2 TO RETURN-CODE
+               STOP RUN
+           END-IF
+
+           OPEN INPUT EMPLOYEE-FILE
+           IF EMPLOYEE-STATUS NOT = "00"
+               DISPLAY "Cannot open the file. File status: "
+                   EMPLOYEE-STATUS
+               MOVE 1 TO RETURN-CODE
+               STOP RUN
+           END-IF
+
+           DISPLAY "Name                Hrs            Pay"
+           PERFORM UNTIL END-OF-FILE
+               READ EMPLOYEE-FILE
+                   AT END SET END-OF-FILE TO TRUE
+                   NOT AT END PERFORM PAY-ONE-EMPLOYEE
+               END-READ
+           END-PERFORM
+           CLOSE EMPLOYEE-FILE
+
+           MOVE "Total" TO OUT-NAME
+           MOVE TOTAL-PAY TO OUT-PAY
+           DISPLAY OUT-NAME "     " OUT-PAY
+           STOP RUN.
+
+      *> Hours above 40 are paid at one and a half times the rate.
+       PAY-ONE-EMPLOYEE.
+           MOVE ZERO TO OVERTIME-HOURS
+           IF HOURS-WORKED > 40
+               SUBTRACT 40 FROM HOURS-WORKED GIVING OVERTIME-HOURS
+           END-IF
+           COMPUTE PAY ROUNDED =
+               (HOURS-WORKED + OVERTIME-HOURS * 0.5) * HOURLY-RATE
+           ADD PAY TO TOTAL-PAY
+           MOVE EMPLOYEE-NAME TO OUT-NAME
+           MOVE HOURS-WORKED TO OUT-HOURS
+           MOVE PAY TO OUT-PAY
+           DISPLAY REPORT-LINE.
