@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 214" width="1024" height="214" role="img" aria-labelledby="t">
+<title id="t">The five steps of run.sh: find the program, pick the language, compile, move into place, run. Compiling and running are logged.</title>
+<rect width="1024" height="214" rx="10" fill="#161b22"/><g font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">
+<rect x="20" y="24" width="176" height="98" rx="8" fill="#21262d" stroke="#58a6ff"/><text x="108.0" y="56" fill="#e6edf3" font-size="18" font-weight="600">1. Find</text><text x="108.0" y="78" fill="#adbac7" font-size="14">the program</text><text x="108.0" y="104" fill="#7ee787" font-size="12">file, or folder with main</text>
+<path d="M200 73h16m-6 -5l6 5l-6 5" fill="none" stroke="#adbac7" stroke-width="2"/>
+<rect x="222" y="24" width="176" height="98" rx="8" fill="#21262d" stroke="#58a6ff"/><text x="310.0" y="56" fill="#e6edf3" font-size="18" font-weight="600">2. Language</text><text x="310.0" y="78" fill="#adbac7" font-size="14">from the ending</text><text x="310.0" y="104" fill="#7ee787" font-size="12">.cob .f90 .adb .asm</text>
+<path d="M402 73h16m-6 -5l6 5l-6 5" fill="none" stroke="#adbac7" stroke-width="2"/>
+<rect x="424" y="24" width="176" height="98" rx="8" fill="#21262d" stroke="#58a6ff"/><text x="512.0" y="56" fill="#e6edf3" font-size="18" font-weight="600">3. Compile</text><text x="512.0" y="78" fill="#adbac7" font-size="14">in an empty folder</text><text x="512.0" y="104" fill="#7ee787" font-size="12">build/…/work.XXXXXX</text>
+<path d="M604 73h16m-6 -5l6 5l-6 5" fill="none" stroke="#adbac7" stroke-width="2"/>
+<path d="M512.0 126v32m-5 -6l5 6l5 -6" fill="none" stroke="#adbac7" stroke-width="2" stroke-dasharray="none"/>
+<rect x="626" y="24" width="176" height="98" rx="8" fill="#21262d" stroke="#58a6ff"/><text x="714.0" y="56" fill="#e6edf3" font-size="18" font-weight="600">4. Move</text><text x="714.0" y="78" fill="#adbac7" font-size="14">into place</text><text x="714.0" y="104" fill="#7ee787" font-size="12">build/cobol/hello.cob/hello</text>
+<path d="M806 73h16m-6 -5l6 5l-6 5" fill="none" stroke="#adbac7" stroke-width="2"/>
+<rect x="828" y="24" width="176" height="98" rx="8" fill="#21262d" stroke="#58a6ff"/><text x="916.0" y="56" fill="#e6edf3" font-size="18" font-weight="600">5. Run</text><text x="916.0" y="78" fill="#adbac7" font-size="14">and report</text><text x="916.0" y="104" fill="#7ee787" font-size="12">same exit code</text>
+<path d="M916.0 126v32m-5 -6l5 6l5 -6" fill="none" stroke="#adbac7" stroke-width="2" stroke-dasharray="none"/>
+<rect x="424" y="162" width="580" height="32" rx="8" fill="#21262d" stroke="#f2c94c"/><text x="714.0" y="183" fill="#f2c94c" font-size="14">logs/run.log</text></g></svg>

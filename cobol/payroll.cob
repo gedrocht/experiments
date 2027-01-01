@@ -26,6 +26,7 @@
        WORKING-STORAGE SECTION.
        01  EMPLOYEE-PATH       PIC X(200).
        01  EMPLOYEE-STATUS     PIC XX.
+      *> Level 88 names a value: END-OF-FILE is true when the flag is "Y".
        01  END-OF-FILE-FLAG    PIC X VALUE "N".
            88  END-OF-FILE     VALUE "Y".
        01  EMPLOYEE-COUNT      PIC 9(7) VALUE ZERO.

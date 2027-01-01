@@ -1,87 +1,53 @@
 # experiments
 
-Starter kits for older, specialized languages that are still in use. Each folder has example programs to change and build on, and everything works in a terminal over SSH.
+Starter kits for older, specialized languages that still run the world. Each folder holds small programs to read, run and change, and everything works in a plain terminal over SSH.
 
-| Folder | Language | Still used for | Compiler |
+![A terminal running fortran/heat.f90, which draws heat spreading along a metal rod](docs/images/heat.svg)
+
+| Language | Still used for | Start with | Guide |
 | --- | --- | --- | --- |
-| [cobol](cobol) | COBOL | Banking, payroll, government | GnuCOBOL |
-| [fortran](fortran) | Fortran | Weather, physics, engineering | GNU Fortran |
-| [ada](ada) | Ada | Aircraft, trains, defense | GNAT |
-| [assembly](assembly) | x86-64 assembly | Boot code, drivers, tight loops | NASM |
+| **COBOL** | Banking, payroll, government | `./run.sh cobol/hello.cob` | [COBOL guide](docs/cobol.md) |
+| **Fortran** | Weather, physics, engineering | `./run.sh fortran/heat.f90` | [Fortran guide](docs/fortran.md) |
+| **Ada** | Aircraft, trains, defense | `./run.sh ada/altitude.adb` | [Ada guide](docs/ada.md) |
+| **x86-64 assembly** | Video codecs, kernels, boot code | `./run.sh assembly/hello.asm` | [Assembly guide](docs/assembly.md) |
 
-## Install
+## Quick start
 
-This needs Ubuntu on a 64-bit Intel or AMD processor. Install one language, or all of them:
-
-```bash
-./install.sh cobol
-./install.sh all
-```
-
-`cobol/install.sh` and its three siblings do the same for their own folder.
-
-The script shows what apt would install or upgrade, and asks before it does so. It never removes packages and never forces anything. If apt refuses, the script shows apt's reason, changes nothing, and goes on to the next language.
-
-## Write and run
+You need Ubuntu on a 64-bit Intel or AMD processor. In this folder:
 
 ```bash
-./run.sh cobol/hello.cob                          # compile and run
-./run.sh cobol/payroll.cob cobol/employees.txt    # pass arguments to the program
-echo "hello there" | ./run.sh assembly/uppercase.asm  # send it text
-./run.sh --build fortran/heat.f90                 # only compile
-./run.sh                                          # list all programs
-./run.sh cobol                                    # list the COBOL programs
+./install.sh cobol          # shows what it would install, then asks
+./run.sh cobol/hello.cob    # compiles the program and runs it
 ```
 
-## Add your own program
-
-1. Copy an example. The new name can be anything, but keep the ending, because it tells `run.sh` the language.
-
-   ```bash
-   cp cobol/hello.cob cobol/greeting.cob
-   ```
-
-2. Change it, for example with `nano cobol/greeting.cob`. The comment on the first line is what the program list shows.
-3. Run it. If it doesn't compile, the message names the line to fix.
-
-   ```bash
-   ./run.sh cobol/greeting.cob
-   ```
-
-Two languages have a rule of their own:
-
-- **COBOL:** code must sit in columns 8 to 72, which dates from punched cards. Column 7 is for marking comments. Start headings such as `PROCEDURE DIVISION.` in column 8 and statements in column 12. Anything past column 72 is ignored, and `run.sh` warns you about it. A file can't be named after a word of the C language, such as `double.cob` or `long.cob`, because the compiler goes through C. To write without columns, make the first line `>>SOURCE FORMAT IS FREE`, starting in column 8.
-- **Ada:** the file name must match the procedure name, in lower case. `procedure Greeting` goes in `greeting.adb`.
-
-### Programs made of several files
-
-Give the program its own folder, name the file it starts from `main`, such as `main.f90`, and run the folder. [fortran/temperatures](fortran/temperatures) is an example:
-
-```bash
-./run.sh fortran/temperatures
+```text
+Hello from COBOL!
 ```
 
-`run.sh` compiles every file of that language in the folder, except those named `test_` something. Running such a test file builds it with the rest of the folder in place of `main`:
+That is the whole routine: `install.sh` once for each language, then `run.sh` every time. To set up all four languages, use `./install.sh all`. To see every program you can run, use `./run.sh` on its own.
 
-```bash
-./run.sh fortran/temperatures/test_conversions.f90    # once you have written it
+## Documentation
+
+| Read this | To find out |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | How to go from a fresh SSH session to a program you wrote yourself |
+| [COBOL](docs/cobol.md), [Fortran](docs/fortran.md), [Ada](docs/ada.md), [Assembly](docs/assembly.md) | What each language is for today, how to read it, and a program to build |
+| [Running programs](docs/running-programs.md) | Everything `run.sh` can do: arguments, input, programs made of several files |
+| [Logs](docs/logs.md) | What is recorded, where, and how to read it |
+| [Common problems](docs/common-problems.md) | What an error message means and how to fix it |
+| [How the scripts work](docs/how-it-works.md) | What happens inside, and how to add a language |
+
+## What is where
+
+```text
+install.sh      installs compilers
+run.sh          compiles and runs programs
+cobol/          one folder for each language, with its example programs
+fortran/
+ada/
+assembly/
+lib/log.sh      logging, shared by both scripts
+docs/           the guides
+build/          compiled programs  (made by run.sh, not in Git)
+logs/           what happened      (made by both scripts, not in Git)
 ```
-
-## The payroll data
-
-`cobol/payroll.cob` reads a file with one employee per line and no separators, as in [cobol/employees.txt](cobol/employees.txt):
-
-| Columns | Holds | Example |
-| --- | --- | --- |
-| 1 to 20 | Name, filled up with spaces | `Ada Lovelace` |
-| 21 to 23 | Hours | `040` is 40 hours |
-| 24 to 28 | Hourly rate in cents | `04500` is 45.00 |
-
-Use plain letters in names. An accented letter takes up two columns and shifts the rest of the line.
-
-## Logs
-
-- `logs/run.log` records each compile, the compiler's messages, and how each program ended. It doesn't record what a program prints, or its arguments.
-- `logs/install.log` records each installation and apt's output.
-
-Compiled programs go to `build/`. Git ignores both folders, and you can delete them at any time.

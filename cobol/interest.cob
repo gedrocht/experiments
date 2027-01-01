@@ -13,7 +13,8 @@
        01  YEARLY-INTEREST     PIC 9(7)V99.
        01  YEAR-NUMBER         PIC 99.
 
-      *> These fields are for printing: Z hides leading zeros.
+      *> These fields are for printing: Z hides leading zeros. The 05
+      *> lines are the parts of the 01, and FILLER is a part with no name.
        01  REPORT-LINE.
            05  FILLER          PIC X(5) VALUE "Year ".
            05  OUT-YEAR        PIC Z9.
